@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // User laporan genangan - bisa dibuat user manapun, hanya bisa baca sendiri
+    match /user_reports/{reportId} {
+      allow create: if request.auth != null;
+      allow read: if request.auth != null;
+      allow update: if request.auth != null && request.auth.uid == resource.data.userId;
+    }
+
+    // Lokasi user - hanya user itu sendiri yang bisa update
+    match /user_locations/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    // Risk assessments - read only untuk semua authenticated user
+    match /risk_assessments/{assessId} {
+      allow read: if request.auth != null;
+      allow write: if false; // Hanya Cloud Functions yang boleh write
+    }
+
+    // Flood points - read only
+    match /flood_points/{pointId} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+  }
+}

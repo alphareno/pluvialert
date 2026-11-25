@@ -1,0 +1,6 @@
+-keep class com.google.** { *; }
+-keep class io.flutter.** { *; }
+-keep class com.brawijaya.pluvialert.** { *; }
+-dontwarn com.google.**
+-keepattributes *Annotation*
+-keepattributes SourceFile,LineNumberTable
